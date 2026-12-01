@@ -1,6 +1,6 @@
 // アプリ本体と用語データを端末に保存し、オフラインでも開けるようにする。
 // 中身を更新したら VERSION を上げる。
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `consul-vocab-${VERSION}`;
 const SHELL = ["./", "index.html", "terms.json", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
