@@ -23,7 +23,7 @@ self.addEventListener("fetch", e => {
   const isFont = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
   if (url.origin !== location.origin && !isFont) return;
   e.respondWith(
-    fetch(isFont ? req : new Request(req, { cache: "no-cache" })).then(res => {
+    (isFont ? fetch(req) : fetch(req.url, { cache: "no-cache" })).then(res => {
       if (res.ok || res.type === "opaque") { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || (req.mode === "navigate" ? caches.match("index.html") : undefined)))
