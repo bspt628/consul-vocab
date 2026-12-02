@@ -1076,7 +1076,7 @@ document.addEventListener("keydown", e=>{
   if (e.key==="1") testAnswer(false); else if (e.key==="2" || space) testAnswer(true);
 });
 
-fetch("terms.json").then(r=>r.json()).then(data=>{
+fetch("terms.json",{cache:"no-cache"}).then(r=>r.json()).then(data=>{
   TERMS = data; BY_ID = Object.fromEntries(data.map(t=>[t.id,t])); BY_TERM = Object.fromEntries(data.map(t=>[t.term,t]));
   const local = loadLocal(); if (local) S = hydrate(local);
   rollDay(); render();
